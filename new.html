@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dr Abdullah - Resident Doctor</title>
+  <style>
+    /* CSS styles from before */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f4f8fb;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: #005f73;
+      padding: 15px 0;
+    }
+
+    .navbar {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .navbar li a {
+      color: #caf0f8;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .navbar li a:hover {
+      background-color: #94d2bd;
+      color: #003d33;
+    }
+
+    .navbar li a.active {
+      background-color: #0a9396;
+      color: #e0fbfc;
+    }
+
+    main {
+      flex: 1;
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section {
+      display: none;
+      background: white;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #0a9396;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+
+    button {
+      background-color: #0a9396;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #005f73;
+    }
+
+    h2 {
+      color: #005f73;
+      margin-bottom: 20px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1.5px solid #ccc;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+      resize: vertical;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus {
+      border-color: #0a9396;
+      outline: none;
+    }
+
+    label {
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      background-color: #005f73;
+      color: #caf0f8;
+      padding: 15px 10px;
+      font-size: 0.9rem;
+      margin-top: auto;
+    }
+
+    form p#responseMessage {
+      color: green;
+      margin-top: 15px;
+      display: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <ul class="navbar">
+        <li><a href="#" class="nav-link active" data-target="home">Home</a></li>
+        <li><a href="#" class="nav-link" data-target="about">About Me</a></li>
+        <li><a href="#" class="nav-link" data-target="contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Home Section -->
+    <section id="home" class="section active hero">
+      <h1>Welcome to Dr Abdullah's Medical Portfolio</h1>
+      <p>I am a dedicated resident doctor committed to improving patient health and learning every day.</p>
+      <button onclick="showSection('about')">Learn More About Me</button>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section content">
+      <h2>About Dr Abdullah</h2>
+      <p>
+        I recently graduated from medical school and currently serve as a resident doctor.
+        I am passionate about clinical medicine, especially cardiology and patient care.
+        With my busy schedule, I am always striving to balance learning, work, and family life.
+      </p>
+      <p>
+        Outside the hospital, I enjoy spending time with my family, including my two young children.
+        I believe in lifelong learning and improving healthcare in my community.
+      </p>
+      <button onclick="showSection('contact')">Get in Touch</button>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section content">
+      <h2>Contact Me</h2>
+      <form id="contactForm">
+        <label for="name">Name:</label><br />
+        <input type="text" id="name" name="name" required /><br /><br />
+
+        <label for="email">Email:</label><br />
+        <input type="email" id="email" name="email" required /><br /><br />
+
+        <label for="message">Message:</label><br />
+        <textarea id="message" name="message" rows="5" required></textarea><br /><br />
+
+        <button type="submit">Send</button>
+        <p id="responseMessage">Thank you for your message!</p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Dr Abdullah. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('.section');
+    const responseMessage = document.getElementById('responseMessage');
+
+    function showSection(sectionId) {
+      sections.forEach(section => {
+        if(section.id === sectionId) {
+          section.classList.add('active');
+        } else {
+          section.classList.remove('active');
+        }
+      });
+
+      navLinks.forEach(link => {
+        if(link.dataset.target === sectionId) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+
+      // Hide response message when switching pages
+      responseMessage.style.display = 'none';
+    }
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        showSection(e.target.dataset.target);
+      });
+    });
+
+    // Form submission (no backend)
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      responseMessage.style.display = 'block';
+      this.reset();
+    });
+  </script>
+</body>
+</html>
